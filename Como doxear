@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+import requests
+import sys
+
+def obtener_informacion_ip(ip):
+try:
+# Usamos el endpoint gratuito de ipinfo.io
+url = f"https://ipinfo.io/{ip}/json"
+respuesta = requests.get(url)
+if respuesta.status_code == 200:
+datos = respuesta.json()
+print(f"Información para la IP: {datos.get('ip', 'N/A')}")
+print(f"Ciudad      : {datos.get('city', 'N/A')}")
+print(f"Región      : {datos.get('region', 'N/A')}")
+print(f"País        : {datos.get('country', 'N/A')}")
+print(f"Ubicación   : {datos.get('loc', 'N/A')}")
+print(f"Organización: {datos.get('org', 'N/A')}")
+else:
+print("Error: No se pudo obtener la información. Verifica la IP.")
+except Exception as error:
+print(f"Error al procesar la solicitud: {error}")
+
+def main():
+if len(sys.argv) < 2:
+print("Uso: python ip_tracker.py <ip>")
+sys.exit(1)
+ip = sys.argv[1]
+obtener_informacion_ip(ip)
